@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BookStore | Đăng nhập</title>
+    <link rel="stylesheet" th:href="@{/style.css}" href="../static/style.css">
+    <link rel="stylesheet" th:href="@{/login.css}" href="../static/login.css">
+</head>
+<body class="login-page">
+<main class="login-shell">
+    <section class="login-intro" aria-label="Giới thiệu BookStore">
+        <div class="brand login-brand">
+            <span class="brand-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 7c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V6c-4-1-7-1-10 1Z"/><path d="M12 7v14"/>
+                </svg>
+            </span>
+            <div>BookStore<small>Quầy bán sách</small></div>
+        </div>
+        <div class="login-intro-copy">
+            <p class="login-kicker">KHÔNG GIAN LÀM VIỆC</p>
+            <h2>Quản lý cửa hàng.<br>Đơn giản mỗi ngày.</h2>
+            <p>Tra cứu sách, theo dõi tồn kho và xử lý giao dịch tại quầy trong một hệ thống.</p>
+            <div class="login-features" aria-label="Chức năng chính">
+                <span>Danh mục sách</span><span>Quản lý tồn kho</span><span>Bán hàng tại quầy</span>
+            </div>
+        </div>
+        <svg class="login-decoration" aria-hidden="true" viewBox="0 0 300 180" fill="none" stroke="currentColor" stroke-width="1.3">
+            <rect x="40" y="30" width="42" height="112" rx="4"/><rect x="82" y="18" width="44" height="124" rx="4"/><rect x="126" y="45" width="42" height="97" rx="4"/><rect x="168" y="25" width="43" height="117" rx="4"/><path d="M211 48l35-12 35 106h-35zM24 143h270M50 48h22m20-11h24m20 26h22m20-19h23M50 119h22m20 0h24m20 0h22m20 0h23"/>
+        </svg>
+    </section>
+    <section class="login-card" aria-labelledby="login-heading">
+        <div class="login-card-content">
+            <p class="eyebrow">QUẢN LÝ CỬA HÀNG</p>
+            <h1 id="login-heading">Đăng nhập</h1>
+            <p class="login-description">Sử dụng tài khoản thu ngân để tiếp tục vào BookStore.</p>
+            <p class="notice err" role="alert" th:if="${param.error}">Tên đăng nhập hoặc mật khẩu không đúng.</p>
+            <p class="notice ok" role="status" th:if="${param.logout}">Bạn đã đăng xuất thành công.</p>
+            <form class="login-form" th:action="@{/login}" method="post">
+                <div class="login-field">
+                    <label for="username">Tên đăng nhập</label>
+                    <input id="username" name="username" type="text" autocomplete="username" placeholder="Nhập tên đăng nhập" required autofocus>
+                </div>
+                <div class="login-field">
+                    <label for="password">Mật khẩu</label>
+                    <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" required>
+                </div>
+                <button type="submit" class="login-submit">Đăng nhập</button>
+            </form>
+            <p class="login-help">Chỉ dành cho nhân viên có tài khoản được cấp.</p>
+        </div>
+        <footer class="login-footer">BookStore · Hệ thống bán sách tại quầy</footer>
+    </section>
+</main>
+</body>
+</html>

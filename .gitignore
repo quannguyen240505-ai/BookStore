@@ -1,0 +1,32 @@
+# Maven build
+/target/
+
+# H2 Database
+/data/
+*.mv.db
+*.trace.db
+
+# Eclipse / Spring Tool Suite
+/.metadata/
+/.settings/
+.classpath
+.project
+.factorypath
+
+# IntelliJ IDEA
+/.idea/
+*.iml
+
+# Visual Studio Code
+/.vscode/
+
+# Environment variables
+.env
+.env.*
+
+# Logs
+*.log
+
+# Operating System
+.DS_Store
+Thumbs.db
