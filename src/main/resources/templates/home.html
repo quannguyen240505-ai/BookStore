@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Trang chủ | BookStore</title>
+	<link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+	<div th:replace="~{fragments/header :: header}"></div>
+	<main class="wrap home-page">
+		<div th:replace="~{fragments/messages :: messages}"></div>
+		<section class="home-banner" aria-labelledby="home-title">
+			<div>
+				<p class="eyebrow">NHÀ SÁCH TRỰC TUYẾN</p>
+				<h1 id="home-title">Tìm cuốn sách<br>dành riêng cho bạn.</h1>
+				<p class="intro">Khám phá những đầu sách giúp bạn học hỏi, phát triển và tìm cảm hứng mỗi ngày.</p>
+				<form class="home-search" method="get" th:action="@{/books}">
+					<label for="home-q">Tìm kiếm sách</label>
+					<input id="home-q" name="q" type="search" placeholder="Tên sách, tác giả hoặc ISBN">
+					<button class="btn accent" type="submit">Tìm sách</button>
+				</form>
+			</div>
+			<div class="home-art" aria-hidden="true">
+				<span class="hero-book hb1">READ<br>MORE</span>
+				<span class="hero-book hb2">A WORLD<br>OF IDEAS</span>
+				<span class="hero-book hb3">BOOK<br>STORE</span>
+			</div>
+		</section>
+		<section class="section" aria-labelledby="featured-title">
+			<div class="section-title">
+				<div>
+					<h2 id="featured-title">Khám phá sách</h2>
+					<p class="muted">Một số đầu sách trong danh mục của BookStore.</p>
+				</div>
+				<a class="text-link" th:href="@{/books}">Xem tất cả →</a>
+			</div>
+			<p th:if="${books.isEmpty()}" class="panel">Danh mục đang được cập nhật.</p>
+			<div th:replace="~{fragments/book-cards :: cards}"></div>
+		</section>
+	</main>
+	<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+
+</html>

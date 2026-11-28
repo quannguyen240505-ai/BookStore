@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Đăng nhập | BookStore</title>
+	<link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+	<div th:replace="~{fragments/header :: header}">
+	</div>
+	<main class="wrap">
+		<div th:replace="~{fragments/messages :: messages}">
+		</div>
+		<section class="auth-layout">
+			<div class="auth-intro">
+				<p class="eyebrow">BOOKSTORE</p>
+				<h1>Chào mừng<br>bạn trở lại.</h1>
+				<p>Đăng nhập để tiếp tục khám phá và quản lý đơn hàng của bạn.</p><a th:href="@{/books}"
+					class="light-link">Tiếp tục xem sách →</a>
+			</div>
+			<div class="panel auth-card">
+				<h2>Đăng nhập</h2>
+				<p class="muted">Sử dụng tài khoản BookStore của bạn.</p>
+				<p th:if="${param.error}" class="notice err" role="alert">Tên đăng nhập hoặc mật khẩu không đúng.</p>
+				<p th:if="${param.logout}" class="notice ok">Đã đăng xuất thành công.</p>
+				<form th:action="@{/login}" method="post" class="stack">
+					<label for="username">Tên đăng nhập</label>
+					<input id="username" name="username" autocomplete="username" required>
+					<label for="password">Mật khẩu</label>
+					<input id="password" type="password" name="password" autocomplete="current-password" required>
+					<button class="btn accent">Đăng nhập</button>
+				</form>
+				<p>Chưa có tài khoản? <a th:href="@{/register}">Đăng ký ngay</a>
+				</p>
+			</div>
+		</section>
+	</main>
+	<div th:replace="~{fragments/footer :: footer}">
+	</div>
+</body>
+
+</html>

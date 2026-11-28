@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Quản lý sách | BookStore</title>
+	<link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+	<div th:replace="~{fragments/header :: header}">
+	</div>
+	<main class="wrap">
+		<div th:replace="~{fragments/messages :: messages}">
+		</div>
+		<p class="breadcrumbs"><a th:href="@{/admin/books}">Quản lý sách và tồn kho</a>
+		</p>
+		<div class="section-title page-title">
+			<div>
+				<h1>Quản lý sách</h1>
+				<p>Danh mục và tồn kho</p>
+			</div><a class="btn accent" th:href="@{/admin/books/new}">+ Thêm sách</a>
+		</div>
+		<form class="search panel" method="get" th:action="@{/admin/books}">
+			<label for="q">Tìm sách</label>
+			<input id="q" name="q" th:value="${q}" placeholder="Tên, ISBN, tác giả">
+			<button class="btn">Tìm</button>
+		</form>
+		<section class="panel table-scroll">
+			<table>
+				<thead>
+					<tr>
+						<th>Sách</th>
+						<th>ISBN</th>
+						<th>Giá</th>
+						<th>Tồn kho</th>
+						<th>Nhập kho</th>
+						<th>Thao tác</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr th:each="b : ${books}">
+						<td><strong th:text="${b.name}"></strong><br><small th:text="${b.author}"></small></td>
+						<td th:text="${b.isbn}"></td>
+						<td th:text="${#numbers.formatInteger(b.price,1,'POINT')}+' đ'"></td>
+						<td th:text="${b.stock}"></td>
+						<td>
+							<form class="inline-form" method="post" th:action="@{/admin/stock}">
+								<input type="hidden" name="isbn" th:value="${b.isbn}">
+								<input type="number" name="quantity" min="1" value="1" aria-label="Số lượng nhập"
+									required>
+								<button class="btn secondary small">Nhập</button>
+							</form>
+						</td>
+						<td><a th:href="@{/admin/books/{isbn}/edit(isbn=${b.isbn})}">Sửa</a></td>
+					</tr>
+				</tbody>
+			</table>
+		</section>
+	</main>
+	<div th:replace="~{fragments/footer :: footer}">
+	</div>
+</body>
+
+</html>

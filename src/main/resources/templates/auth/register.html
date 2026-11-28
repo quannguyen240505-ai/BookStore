@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Đăng ký | BookStore</title>
+	<link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+	<div th:replace="~{fragments/header :: header}">
+	</div>
+	<main class="wrap">
+		<div th:replace="~{fragments/messages :: messages}">
+		</div>
+		<section class="panel form-card">
+			<p class="eyebrow">THÀNH VIÊN MỚI</p>
+			<h1>Đăng ký tài khoản</h1>
+			<form class="stack" th:action="@{/register}" method="post">
+				<label for="username">Tên đăng nhập</label>
+				<input id="username" name="username" autocomplete="username" required minlength="3" maxlength="30">
+				<label for="password">Mật khẩu (ít nhất 8 ký tự)</label>
+				<input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+				<label for="confirmation">Xác nhận mật khẩu</label>
+				<input id="confirmation" name="confirmation" type="password" autocomplete="new-password" required>
+				<button class="btn accent">Tạo tài khoản</button>
+			</form>
+			<p>Đã có tài khoản? <a th:href="@{/login}">Đăng nhập</a>
+			</p>
+		</section>
+	</main>
+	<div th:replace="~{fragments/footer :: footer}">
+	</div>
+</body>
+
+</html>

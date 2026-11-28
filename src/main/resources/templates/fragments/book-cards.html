@@ -1,0 +1,17 @@
+<div class="book-grid" th:fragment="cards">
+	<article class="book-card" th:each="b,iter : ${books}"><a class="cover" th:classappend="' tone-'+${iter.index % 4}"
+			th:href="@{/books/{isbn}(isbn=${b.isbn})}"><span class="cover-label">BOOKSTORE · COLLECTION</span><strong
+				th:text="${b.name}"></strong><small th:text="${b.author}"></small><span class="cover-bottom">EDITION /
+				BOOK</span></a>
+		<div class="book-info">
+			<h3><a th:href="@{/books/{isbn}(isbn=${b.isbn})}" th:text="${b.name}"></a>
+			</h3>
+			<p th:text="${b.author}">
+			</p>
+			<div class="card-bottom"><span class="price"
+					th:text="${#numbers.formatInteger(b.price,1,'POINT')}+' đ'"></span><a class="text-link"
+					th:href="@{/books/{isbn}(isbn=${b.isbn})}">Chi tiết →</a>
+			</div><small th:text="${b.stock > 0 ? 'Còn hàng' : 'Hết hàng'}"></small>
+		</div>
+	</article>
+</div>

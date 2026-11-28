@@ -1,0 +1,15 @@
+<header th:fragment="header" class="site-header">
+	<div class="nav wrap"><a class="brand" th:href="@{/}"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"
+					stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+					<path d="M12 6C8 4 5 4 2 5v15c4-1 7-1 10 1 3-2 6-2 10-1V5c-3-1-6-1-10 1Z M12 6v15" />
+				</svg></span>BookStore</a>
+		<nav aria-label="Điều hướng chính"><a th:href="@{/}">Trang chủ</a><a th:href="@{/books}">Khám phá sách</a><a
+				th:if="${isCustomer}" th:href="@{/cart}">Giỏ hàng</a><a th:if="${isCustomer}" th:href="@{/orders}">Đơn
+				của tôi</a><a th:if="${isAdmin}" th:href="@{/admin/books}">Quản trị</a><a class="btn small"
+				th:unless="${signedIn}" th:href="@{/login}">Đăng nhập</a>
+			<form th:if="${signedIn}" th:action="@{/logout}" method="post">
+				<button class="btn secondary small">Đăng xuất</button>
+			</form>
+		</nav>
+	</div>
+</header>

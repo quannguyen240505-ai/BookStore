@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Thông tin sách | BookStore</title>
+	<link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+	<div th:replace="~{fragments/header :: header}">
+	</div>
+	<main class="wrap">
+		<div th:replace="~{fragments/messages :: messages}">
+		</div>
+		<p class="breadcrumbs"><a th:href="@{/admin/books}">Quản lý sách và tồn kho</a>
+		</p>
+		<section class="panel form-card">
+			<h1 th:text="${book == null ? 'Thêm sách' : 'Cập nhật sách'}">
+			</h1>
+			<form class="stack" method="post" th:action="@{/admin/books}">
+				<input type="hidden" name="editing" th:value="${book != null}">
+				<label for="name">Tên sách</label>
+				<input id="name" name="name" th:value="${book != null ? book.name : ''}" required>
+				<label for="isbn">ISBN</label>
+				<input id="isbn" name="isbn" th:value="${book != null ? book.isbn : ''}" th:readonly="${book != null}"
+					required>
+				<label for="author">Tác giả</label>
+				<input id="author" name="author" th:value="${book != null ? book.author : ''}" required>
+				<label for="price">Giá (VNĐ)</label>
+				<input id="price" type="number" name="price" min="1" th:value="${book != null ? book.price : ''}"
+					required>
+				<div th:if="${book == null}" class="stack">
+					<label for="stock">Tồn kho ban đầu</label>
+					<input id="stock" name="stock" type="number" min="0" value="0" required>
+				</div>
+				<label for="description">Mô tả</label>
+				<textarea id="description" name="description" rows="4" maxlength="2000"
+					th:text="${book != null ? book.description : ''}">
+</textarea>
+				<button class="btn accent">Lưu sách</button><a th:href="@{/admin/books}">Quay lại</a>
+			</form>
+		</section>
+	</main>
+	<div th:replace="~{fragments/footer :: footer}">
+	</div>
+</body>
+
+</html>

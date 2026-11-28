@@ -1,0 +1,6 @@
+<div th:fragment="messages">
+	<p th:if="${success}" th:text="${success}" class="notice ok" role="status">
+	</p>
+	<p th:if="${error}" th:text="${error}" class="notice err" role="alert">
+	</p>
+</div>

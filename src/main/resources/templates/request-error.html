@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Yêu cầu không hợp lệ | BookStore</title>
+	<link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+	<div th:replace="~{fragments/header :: header}">
+	</div>
+	<main class="wrap">
+		<div th:replace="~{fragments/messages :: messages}">
+		</div>
+		<div class="panel">
+			<h1>Yêu cầu không hợp lệ</h1>
+			<p th:text="${message}">
+			</p><a class="btn" th:href="@{/}">Về trang chủ</a>
+		</div>
+	</main>
+	<div th:replace="~{fragments/footer :: footer}">
+	</div>
+</body>
+
+</html>

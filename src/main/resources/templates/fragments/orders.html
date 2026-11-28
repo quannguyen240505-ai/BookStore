@@ -1,0 +1,18 @@
+<div th:fragment="list">
+	<div class="empty panel" th:if="${orders.isEmpty()}">Chưa có đơn hàng.</div>
+	<article class="panel order-card" th:each="o : ${orders}">
+		<div class="section-title">
+			<div><strong th:text="${o.id}"></strong>
+				<p class="muted" th:text="${o.created}+' · '+${o.customer}">
+				</p>
+			</div><span class="status" th:text="${o.status}"></span>
+		</div>
+		<div class="order-line" th:each="line : ${o.lines}"><span
+				th:text="${line.name}+' × '+${line.quantity}"></span><strong
+				th:text="${#numbers.formatInteger(line.subtotal,1,'POINT')}+' đ'"></strong>
+		</div>
+		<p class="order-total">Tổng tiền: <strong class="price"
+				th:text="${#numbers.formatInteger(o.total,1,'POINT')}+' đ'"></strong>
+		</p>
+	</article>
+</div>

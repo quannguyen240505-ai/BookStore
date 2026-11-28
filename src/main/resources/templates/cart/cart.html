@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Giỏ hàng | BookStore</title>
+	<link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+	<div th:replace="~{fragments/header :: header}">
+	</div>
+	<main class="wrap">
+		<div th:replace="~{fragments/messages :: messages}">
+		</div>
+		<div class="page-title">
+			<h1>Giỏ hàng của bạn</h1>
+			<p>Kiểm tra sách trước khi đặt hàng.</p>
+		</div>
+		<div class="panel" th:if="${cart.lines.isEmpty()}">
+			<p>Giỏ hàng đang trống.</p><a class="btn" th:href="@{/books}">Khám phá sách</a>
+		</div>
+		<section class="panel" th:unless="${cart.lines.isEmpty()}">
+			<div class="table-scroll">
+				<table>
+					<thead>
+						<tr>
+							<th>Sách</th>
+							<th>Giá</th>
+							<th>Số lượng</th>
+							<th>Thành tiền</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="line : ${cart.lines}">
+							<td><strong th:text="${line.book.name}"></strong><br><small
+									th:text="${line.book.author}"></small></td>
+							<td th:text="${#numbers.formatInteger(line.book.price,1,'POINT')}+' đ'"></td>
+							<td>
+								<form th:action="@{/cart/update}" method="post" class="inline-form">
+									<input type="hidden" name="isbn" th:value="${line.book.isbn}">
+									<input aria-label="Số lượng" type="number" min="0" name="quantity"
+										th:value="${line.quantity}" required>
+									<button class="btn secondary small">Cập nhật</button>
+								</form>
+							</td>
+							<td th:text="${#numbers.formatInteger(line.subtotal,1,'POINT')}+' đ'"></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="muted">Nhập số lượng 0 để bỏ sách khỏi giỏ.</p>
+			<div class="checkout-summary"><strong>Tổng cộng <span class="price"
+						th:text="${#numbers.formatInteger(cart.total,1,'POINT')}+' đ'"></span></strong><a
+					class="btn accent" th:href="@{/checkout}">Tiến hành đặt hàng</a>
+			</div>
+		</section>
+	</main>
+	<div th:replace="~{fragments/footer :: footer}">
+	</div>
+</body>
+
+</html>

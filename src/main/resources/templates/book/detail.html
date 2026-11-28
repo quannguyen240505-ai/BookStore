@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Chi tiết sách | BookStore</title>
+	<link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+	<div th:replace="~{fragments/header :: header}">
+	</div>
+	<main class="wrap">
+		<div th:replace="~{fragments/messages :: messages}">
+		</div>
+		<p class="breadcrumbs"><a th:href="@{/books}">Danh mục</a> / Chi tiết sách</p>
+		<section class="detail panel">
+			<div class="cover detail-cover tone-0"><span class="cover-label">BOOKSTORE · COLLECTION</span><strong
+					th:text="${book.name}"></strong><small th:text="${book.author}"></small><span
+					class="cover-bottom">EDITION / BOOK</span>
+			</div>
+			<div>
+				<p class="eyebrow">SÁCH</p>
+				<h1 th:text="${book.name}">
+				</h1>
+				<p class="muted" th:text="${book.author}">
+				</p>
+				<p class="price big" th:text="${#numbers.formatInteger(book.price,1,'POINT')}+' đ'">
+				</p>
+				<p><strong>ISBN:</strong> <span th:text="${book.isbn}"></span>
+				</p>
+				<p th:text="${book.stock > 0 ? 'Còn '+book.stock+' quyển' : 'Hết hàng'}">
+				</p>
+				<p th:text="${book.description}">
+				</p>
+				<form class="inline-form" th:if="${isCustomer and book.stock > 0}" th:action="@{/cart/add}"
+					method="post">
+					<input type="hidden" name="isbn" th:value="${book.isbn}">
+					<label for="qty">Số lượng</label>
+					<input id="qty" type="number" name="quantity" min="1" th:max="${book.stock}" value="1" required>
+					<button class="btn accent">Thêm vào giỏ</button>
+				</form><a class="btn" th:unless="${signedIn}" th:href="@{/login}">Đăng nhập để mua sách</a>
+			</div>
+		</section>
+	</main>
+	<div th:replace="~{fragments/footer :: footer}">
+	</div>
+</body>
+
+</html>
